@@ -1,4 +1,4 @@
-# <img src="./docs/perlz-tiny-logo.svg" width="32" height="32" align="absmiddle" alt="Omnivault" /> perlz — Multi-Threaded Micro-Perl (v1.0)
+# <img src="./docs/perlz-tiny-logo.svg" width="32" height="32" align="absmiddle" alt="Omnivault" /> perlz — Multi-Threaded Micro-Perl
 
 [![Version: v1.0](https://img.shields.io/badge/Version-v1.0-06b6d4?style=flat-square&labelColor=072636)](#verification)
 [![Libc: musl static](https://img.shields.io/badge/Libc-musl%20static-06b6d4?style=flat-square&labelColor=072636)](https://musl.libc.org/)
