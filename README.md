@@ -1,5 +1,3 @@
-<img src="./docs/perlz-wide-logo.svg?v=9" width="100%" alt="Omnivault" />
-
 # <img src="./docs/perlz-tiny-logo.svg" width="32" height="32" align="absmiddle" alt="Omnivault" /> perlz — Multi-Threaded Micro-Perl
 
 [![Version: v1.0](https://img.shields.io/badge/Version-v1.0-06b6d4?style=flat-square&labelColor=072636)](#verification)
@@ -135,3 +133,4 @@ Developed from years of experience with Custom Cross Linux From Scratch (CLFS), 
 
 🧙 Christopher Michael Michko [michkochris@gmail.com](mailto:michkochris@gmail.com)
 
+<img src="./docs/perlz-wide-logo.svg?v=9" width="100%" alt="Omnivault" />
