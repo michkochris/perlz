@@ -1,5 +1,5 @@
 /******************************************************************************
-- Filename:    perlz_vm.c
+- Filename:    perlz_virtual_machine.c
 - Author:      <michkochris@gmail.com>
 - Date:        2026-12-30
 - Description: Zero-GIL, Iterative Flat Bytecode VM for perlz (Phase 1 + 2):

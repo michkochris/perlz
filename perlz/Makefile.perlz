@@ -9,8 +9,7 @@ C_RESET   = \033[0m
 C_BOLD    = \033[1m
 C_BLUE    = \033[1;34m
 C_CYAN    = \033[1;36m
-C_BCYAN   = \033[1;38;5;51m
-C_ICYAN   = \033[1;38;5;123m
+C_WHITE   = \033[1;37m
 C_AZURE   = \033[38;5;39m
 C_SKY     = \033[38;5;117m
 C_GREEN   = \033[1;32m
@@ -21,6 +20,7 @@ C_RED     = \033[1;31m
 TOOLCHAIN  ?= auto
 STATIC     ?= 0
 TLS_HYBRID ?= 0
+STRIP     ?= strip
 PREFIX     ?= /usr/local
 DESTDIR    ?=
 
@@ -101,16 +101,16 @@ L0_OBJS     = $(L0_SOURCES:.c=.pzl0.o)
 L0_PIC_OBJS = $(L0_SOURCES:.c=.pzl0pic.o)
 
 # perlz runtime/VM sources (auto-discovered as perlz_*.c / perlz_*.cc grow)
-PERLZ_C_SOURCES   = $(filter-out perlz_cli.c, $(sort $(notdir $(wildcard perlz_*.c))))
+PERLZ_C_SOURCES   = $(filter-out perlz_command.c, $(sort $(notdir $(wildcard perlz_*.c))))
 PERLZ_CXX_SOURCES = $(sort $(notdir $(wildcard perlz_*.cc)))
 PERLZ_C_OBJS      = $(PERLZ_C_SOURCES:.c=.pz.o)
 PERLZ_C_PIC_OBJS  = $(PERLZ_C_SOURCES:.c=.pzpic.o)
 PERLZ_CXX_OBJS    = $(PERLZ_CXX_SOURCES:.cc=.pz.o)
-PERLZ_L0_SAN_SRCS = utility_slice.c utility_arena.c utility_lexer.c utility_expr.c utility_regex.c \
+PERLZ_L0_SAN_SRCS = utility_slice.c utility_arena.c utility_lexer.c utility_expression.c utility_regex.c \
                     utility_defensive.c utility_security.c utility_digestion.c utility_deflate.c \
-                    utility_xz.c utility_zstd.c utility_diff.c utility_net.c utility_http_fsm.c \
-                    utility_tls13.c utility_stream.c utility_state.c utility_config.c utility_h2.c \
-                    utility_h3.c utility_keccak.c utility_mlkem768.c utility_rawmatter.c utility_truematter.c
+                    utility_xz.c utility_zstd.c utility_diff.c utility_network.c utility_http_fsm.c \
+                    utility_tls13.c utility_stream.c utility_state.c utility_config.c utility_http_2.c \
+                    utility_http_3.c utility_keccak.c utility_mlkem768.c utility_rawmatter.c utility_truematter.c
 
 TARGET_L0_A     = $(LIB_DIR)/libarchutils.a
 TARGET_L0_SO    = $(LIB_DIR)/libarchutils.so
@@ -119,12 +119,21 @@ TARGET_PERLZ_SO = $(LIB_DIR)/libperlz.so
 TARGET_PERLZ    = $(BIN_DIR)/perlz
 
 .DEFAULT_GOAL := all
-.PHONY: all static shared perlz libperlz check-purity audit-layer0 test-lexer test-expr test-regex test-layer0 test-perlz test-perlz-release test-perlz-asan test-perlz-tsan test-perlz-abi test-perlz-musl clean clean-all
+.PHONY: all musl-all static shared perlz libperlz strip install uninstall check-purity audit-layer0 test-lexer test-expr test-regex test-layer0 test-perlz test-perlz-release test-perlz-asan test-perlz-tsan test-perlz-abi test-perlz-musl clean clean-all
 
 all: check-purity static shared libperlz perlz
-	@printf "$(C_BCYAN)==> [perlz] Layer 0 Foundation, libperlz ABI & Micro-Perl Runtime Staged in $(INSTALL_DIR)/ (Zero Symlinks)!$(C_RESET)\n"
+	@printf "$(C_GREEN)$(C_BOLD)==> [perlz] Layer 0 Foundation, libperlz ABI & Micro-Perl Runtime Staged in $(INSTALL_DIR)/ (Zero Symlinks)!$(C_RESET)\n"
 	@if [ -x $(TARGET_PERLZ) ]; then \
-		printf "$(C_ICYAN)./$(TARGET_PERLZ) --help$(C_RESET)\n"; \
+		printf "$(C_WHITE)./$(TARGET_PERLZ) --help$(C_RESET)\n"; \
+		./$(TARGET_PERLZ) --help; \
+	fi
+
+musl-all:
+	@$(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) clean >/dev/null
+	@$(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) STATIC=1 check-purity static $(TARGET_PERLZ_A) perlz
+	@printf "$(C_GREEN)$(C_BOLD)==> [perlz] Static musl Binary & Static Libraries Staged in $(INSTALL_DIR)/ (Zero Symlinks)!$(C_RESET)\n"
+	@if [ -x $(TARGET_PERLZ) ]; then \
+		printf "$(C_WHITE)./$(TARGET_PERLZ) --help$(C_RESET)\n"; \
 		./$(TARGET_PERLZ) --help; \
 	fi
 
@@ -171,7 +180,7 @@ $(TARGET_PERLZ_A): $(PERLZ_C_OBJS) $(L0_OBJS)
 	@printf "$(C_CYAN)$(C_BOLD)==> [LINK-AR] Creating Embeddable C89 Runtime Library ($@)...$(C_RESET)\n"
 	@rm -f $@ && $(AR) rcs $@ $(PERLZ_C_OBJS) $(L0_OBJS)
 	@$(RANLIB) $@
-	@cp -f perlz_api.h perlz.hpp utility_portable.h $(INC_DIR)/ 2>/dev/null || true
+	@cp -f perlz_api_abi.h perlz.hpp utility_portable.h $(INC_DIR)/ 2>/dev/null || true
 
 $(TARGET_PERLZ_SO): $(PERLZ_C_PIC_OBJS) $(L0_PIC_OBJS)
 	@mkdir -p $(LIB_DIR)
@@ -181,17 +190,17 @@ $(TARGET_PERLZ_SO): $(PERLZ_C_PIC_OBJS) $(L0_PIC_OBJS)
 libperlz: $(TARGET_PERLZ_A) $(TARGET_PERLZ_SO)
 
 perlz: $(TARGET_L0_A) $(PERLZ_C_OBJS) $(PERLZ_CXX_OBJS)
-	@if [ -f perlz_cli.c ]; then \
+	@if [ -f perlz_command.c ]; then \
 		mkdir -p $(BIN_DIR); \
 		printf "$(C_CYAN)$(C_BOLD)==> [LINK-PERLZ] Linking Standalone perlz Runtime ($(TARGET_PERLZ))...$(C_RESET)\n"; \
 		if [ -n "$(PERLZ_CXX_OBJS)" ]; then \
-			$(CXX) $(CXXFLAGS) perlz_cli.c $(PERLZ_C_OBJS) $(PERLZ_CXX_OBJS) $(TARGET_L0_A) $(LIBS) -o $(TARGET_PERLZ); \
+			$(CXX) $(CXXFLAGS) perlz_command.c $(PERLZ_C_OBJS) $(PERLZ_CXX_OBJS) $(TARGET_L0_A) $(LIBS) -o $(TARGET_PERLZ); \
 		else \
-			$(CC) $(CFLAGS) perlz_cli.c $(PERLZ_C_OBJS) $(TARGET_L0_A) $(LIBS) -o $(TARGET_PERLZ); \
+			$(CC) $(CFLAGS) perlz_command.c $(PERLZ_C_OBJS) $(TARGET_L0_A) $(LIBS) -o $(TARGET_PERLZ); \
 		fi; \
 		chmod 755 $(TARGET_PERLZ); \
 	else \
-		printf "$(C_YELLOW)==> [perlz] Layer 0 floor ready (add perlz_cli.c / perlz_*.c to link $(TARGET_PERLZ)).$(C_RESET)\n"; \
+		printf "$(C_YELLOW)==> [perlz] Layer 0 floor ready (add perlz_command.c / perlz_*.c to link $(TARGET_PERLZ)).$(C_RESET)\n"; \
 	fi
 
 static: $(TARGET_L0_A)
@@ -324,6 +333,30 @@ test-perlz-musl:
 	@$(MAKE) -f $(firstword $(MAKEFILE_LIST)) clean >/dev/null
 
 test-perlz: test-perlz-release test-perlz-asan test-perlz-tsan test-perlz-abi
+
+strip:
+	@printf "$(C_CYAN)$(C_BOLD)==> [perlz] Stripping staged binaries and shared libraries in $(INSTALL_DIR)/...$(C_RESET)\n"
+	@if [ -f $(TARGET_PERLZ) ]; then $(STRIP) --strip-unneeded $(TARGET_PERLZ); fi
+	@if [ -f $(TARGET_PERLZ_SO) ]; then $(STRIP) --strip-unneeded $(TARGET_PERLZ_SO); fi
+	@if [ -f $(TARGET_L0_SO) ]; then $(STRIP) --strip-unneeded $(TARGET_L0_SO); fi
+	@printf "$(C_GREEN)$(C_BOLD)==> [perlz] Stripped $(INSTALL_DIR)/ cleanly.$(C_RESET)\n"
+
+install: all
+	@mkdir -p $(DESTDIR)$(PREFIX)/bin $(DESTDIR)$(PREFIX)/lib $(DESTDIR)$(PREFIX)/include/perlz
+	@cp -f $(TARGET_PERLZ) $(DESTDIR)$(PREFIX)/bin/perlz
+	@chmod 755 $(DESTDIR)$(PREFIX)/bin/perlz
+	@cp -f $(TARGET_PERLZ_A) $(TARGET_PERLZ_SO) $(DESTDIR)$(PREFIX)/lib/
+	@chmod 644 $(DESTDIR)$(PREFIX)/lib/libperlz.a
+	@chmod 755 $(DESTDIR)$(PREFIX)/lib/libperlz.so
+	@cp -f perlz_api_abi.h perlz.hpp utility_portable.h $(DESTDIR)$(PREFIX)/include/perlz/
+	@chmod 644 $(DESTDIR)$(PREFIX)/include/perlz/perlz_api_abi.h $(DESTDIR)$(PREFIX)/include/perlz/perlz.hpp $(DESTDIR)$(PREFIX)/include/perlz/utility_portable.h
+	@printf "$(C_GREEN)$(C_BOLD)==> [perlz] Installed cleanly under $(DESTDIR)$(PREFIX) (Zero Symlinks).$(C_RESET)\n"
+
+uninstall:
+	@rm -f $(DESTDIR)$(PREFIX)/bin/perlz
+	@rm -f $(DESTDIR)$(PREFIX)/lib/libperlz.a $(DESTDIR)$(PREFIX)/lib/libperlz.so
+	@rm -rf $(DESTDIR)$(PREFIX)/include/perlz
+	@printf "$(C_GREEN)$(C_BOLD)==> [perlz] Uninstallation complete.$(C_RESET)\n"
 
 clean:
 	@printf "$(C_YELLOW)==> [perlz] Cleaning object files and stray root binaries...$(C_RESET)\n"

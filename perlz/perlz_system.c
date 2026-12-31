@@ -1,5 +1,5 @@
 /******************************************************************************
-- Filename:    perlz_sys.c
+- Filename:    perlz_system.c
 - Author:      <michkochris@gmail.com>
 - Date:        2026-12-30
 - Description: Layer 0 Systems Intrinsics for perlz (Phase 4b):
@@ -22,7 +22,7 @@
 #include "utility_xz.h"
 #include "utility_zstd.h"
 #include "utility_diff.h"
-#include "utility_net.h"
+#include "utility_network.h"
 #include "utility_http_fsm.h"
 #include "utility_tls13.h"
 

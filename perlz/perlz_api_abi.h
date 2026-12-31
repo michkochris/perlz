@@ -1,5 +1,5 @@
 /******************************************************************************
-- Filename:    perlz_api.h
+- Filename:    perlz_api_abi.h
 - Author:      <michkochris@gmail.com>
 - Date:        2026-12-30
 - Description: Public Opaque C89 / C++20 FFI ABI for perlz (Clean-Room,

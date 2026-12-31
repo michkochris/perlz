@@ -1,5 +1,5 @@
 /******************************************************************************
-- Filename:    perlz_cli.c
+- Filename:    perlz_command.c
 - Author:      <michkochris@gmail.com>
 - Date:        2026-12-30
 - Description: Standalone CLI entrypoint for perlz (Clean-Room, Multi-Threaded
@@ -15,7 +15,7 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "perlz_api.h"
+#include "perlz_api_abi.h"
 
 static int perlz_use_color(FILE *out) {
     const char *no_color = getenv("NO_COLOR");
@@ -291,7 +291,7 @@ PERLZ_API int perlz_main(int argc, char **argv) {
     return (int)res.exit_code;
 }
 
-#ifndef OMNIVAULT_EMBED_PERLZ
+#if !defined(OMNIVAULT_EMBED_PERLZ) && !defined(ARCH_UTILS_EMBED_PERLZ)
 int main(int argc, char **argv) {
     return perlz_main(argc, argv);
 }

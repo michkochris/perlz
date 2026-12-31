@@ -1,0 +1,37 @@
+# ==============================================================================
+# perlz — Shell PATH & Binary Autocomplete Helper
+# ==============================================================================
+# Usage (current shell):   source ./bashrc
+# Usage (permanent):       echo "source $(pwd)/bashrc" >> ~/.bashrc
+# ==============================================================================
+
+_perlz_repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
+_perlz_bin_dir="${_perlz_repo_dir}/_install/bin"
+
+if [ -d "${_perlz_bin_dir}" ]; then
+    case ":${PATH}:" in
+        *":${_perlz_bin_dir}:"*) ;;
+        *) export PATH="${_perlz_bin_dir}:${PATH}" ;;
+    esac
+fi
+
+_perlz_complete() {
+    local cur prev opts
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
+    opts="-e -n -p -I --no-net --no-env --version -v --help -h"
+
+    if [ "${prev}" = "-I" ]; then
+        COMPREPLY=( $(compgen -d -- "${cur}") )
+        return 0
+    fi
+    if [[ "${cur}" == -* ]]; then
+        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+        return 0
+    fi
+    COMPREPLY=( $(compgen -f -- "${cur}") )
+}
+
+complete -o filenames -F _perlz_complete perlz
+
+unset _perlz_repo_dir _perlz_bin_dir

@@ -1,5 +1,5 @@
 /******************************************************************************
-- Filename:    perlz_chan.c
+- Filename:    perlz_channel.c
 - Author:      <michkochris@gmail.com>
 - Date:        2026-12-30
 - Description: Pure ANSI C89 Mutex-Refcounted Bounded Channels & Per-Run

@@ -1,5 +1,5 @@
 /******************************************************************************
-- Filename:    perlz_io.c
+- Filename:    perlz_file_io.c
 - Author:      <michkochris@gmail.com>
 - Date:        2026-12-30
 - Description: Bounded, Binary-Safe, Thread-Local File & Stdin I/O for perlz

@@ -1,5 +1,5 @@
 /******************************************************************************
-- Filename:    perlz_parse.c
+- Filename:    perlz_parser.c
 - Author:      <michkochris@gmail.com>
 - Date:        2026-12-30
 - Description: Clean one-way compiler pipeline for perlz (Phase 1 + Phase 2):
