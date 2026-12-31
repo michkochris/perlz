@@ -1,0 +1,82 @@
+<svg width="100%" viewBox="0 0 900 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PERLZ Multi-Threaded Zero-GIL Micro-Perl Runtime">
+  <defs>
+    <linearGradient id="pz-banner-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04151f" />
+      <stop offset="50%" stop-color="#072636" />
+      <stop offset="100%" stop-color="#0c384a" />
+    </linearGradient>
+    <linearGradient id="pz-border-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#164e63" />
+      <stop offset="35%" stop-color="#22d3ee" />
+      <stop offset="65%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#164e63" />
+    </linearGradient>
+    <linearGradient id="pz-title-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ecfeff" />
+      <stop offset="50%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="pz-gold-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#1e4e63" />
+    </linearGradient>
+    <radialGradient id="pz-flask-bg" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#0e3a4d" />
+      <stop offset="65%" stop-color="#061d29" />
+      <stop offset="100%" stop-color="#031018" />
+    </radialGradient>
+    <radialGradient id="pz-flask-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45" />
+      <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pz-bolt" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ecfeff" />
+      <stop offset="45%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="897" height="129" rx="10" fill="url(#pz-banner-bg)" stroke="url(#pz-border-cyan)" stroke-width="2" />
+
+  
+  <line x1="20" y1="18" x2="880" y2="18" stroke="#22d3ee" stroke-opacity="0.24" stroke-width="1" />
+  <line x1="20" y1="114" x2="880" y2="114" stroke="#67e8f9" stroke-opacity="0.18" stroke-width="1" />
+
+  
+  <g transform="translate(26, 18) scale(1.5)">
+    
+    <rect x="26" y="4.5" width="12" height="6.5" rx="2" fill="#0d3547" stroke="#22d3ee" stroke-width="1.6" />
+
+    
+    <path d="M 26 15 L 26 19.5 Q 26 20.8 23.5 21.5 A 19.5 19.5 0 1 0 40.5 21.5 Q 38 20.8 38 19.5 L 38 15 Z" fill="url(#pz-flask-bg)" stroke="#22d3ee" stroke-width="2.2" stroke-linejoin="round" />
+
+    
+    <circle cx="32" cy="39" r="16" fill="url(#pz-flask-glow)" />
+
+    
+    <rect x="21.5" y="10.5" width="21" height="4.5" rx="2.2" fill="#082433" stroke="#67e8f9" stroke-width="1.8" />
+    <line x1="25.5" y1="12.75" x2="38.5" y2="12.75" stroke="#f8fafc" stroke-width="1.6" stroke-linecap="round" />
+
+    
+    <path d="M 19.2 35 A 13.5 13.5 0 0 1 24.6 27.6" fill="none" stroke="#cffafe" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+
+    
+    <polygon points="35,24.5 24,40 31,40 28.5,53.5 40,37 33,37" fill="url(#pz-bolt)" stroke="#ecfeff" stroke-width="0.9" stroke-linejoin="round" />
+
+    
+    <circle cx="43" cy="45" r="1.6" fill="#ffffff" />
+    <circle cx="21.5" cy="46.5" r="1.25" fill="#ecfeff" opacity="0.85" />
+    <circle cx="41.8" cy="30.5" r="1.15" fill="#67e8f9" opacity="0.9" />
+  </g>
+
+  
+  <text x="142" y="64" fill="url(#pz-title-cyan)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#39;DejaVu Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace" font-size="44" font-weight="bold" letter-spacing="2">PERLZ</text>
+  <text x="316" y="54" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="bold">v1.0.0 · ABI v2 · GPLv3</text>
+  <text x="316" y="70" fill="#94c5d6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">PURE ANSI C89 · ZERO-GIL MICRO-PERL RUNTIME</text>
+
+  <line x1="142" y1="81" x2="868" y2="81" stroke="url(#pz-gold-bar)" stroke-width="2" />
+
+  <text x="142" y="102" fill="#e0f2fe" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#39;DejaVu Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace" font-size="13">ZERO-GIL OS THREADS  ·  PIKE VM REGEX  ·  STATIC MUSL 128 KB  ·  3-TIER C89 / C++20 ABI</text>
+</svg>

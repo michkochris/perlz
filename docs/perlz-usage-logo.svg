@@ -1,0 +1,89 @@
+<svg width="100%" viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="perlz CLI Usage and Options">
+  <defs>
+    <linearGradient id="pzu-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04151f" />
+      <stop offset="55%" stop-color="#072636" />
+      <stop offset="100%" stop-color="#0c384a" />
+    </linearGradient>
+    <linearGradient id="pzu-border" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#164e63" />
+      <stop offset="35%" stop-color="#22d3ee" />
+      <stop offset="65%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#164e63" />
+    </linearGradient>
+    <linearGradient id="pzu-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="45%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#164e63" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="1.5" y="1.5" width="897" height="437" rx="10" fill="url(#pzu-bg)" stroke="url(#pzu-border)" stroke-width="2" />
+
+  
+  <path d="M 11.5 2.5 H 888.5 Q 897.5 2.5 897.5 11.5 V 38 H 2.5 V 11.5 Q 2.5 2.5 11.5 2.5 Z" fill="#031018" fill-opacity="0.82" />
+  <line x1="2.5" y1="38" x2="897.5" y2="38" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1" />
+
+  
+  <circle cx="24" cy="20" r="4.5" fill="#0e7490" />
+  <circle cx="42" cy="20" r="4.5" fill="#22d3ee" />
+  <circle cx="60" cy="20" r="4.5" fill="#f8fafc" />
+  <text x="82" y="24" fill="#94c5d6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#39;DejaVu Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace" font-size="13">$ perlz --help</text>
+  <text x="874" y="24" text-anchor="end" fill="#67e8f9" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" letter-spacing="1">PERLZ CLI · ZERO-GIL</text>
+
+  
+  <g transform="translate(670, 185) scale(3.2)" opacity="0.11">
+    <rect x="26" y="4.5" width="12" height="6.5" rx="2" fill="none" stroke="#67e8f9" stroke-width="1.4" />
+    <path d="M 26 15 L 26 19.5 Q 26 20.8 23.5 21.5 A 19.5 19.5 0 1 0 40.5 21.5 Q 38 20.8 38 19.5 L 38 15 Z" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linejoin="round" />
+    <rect x="21.5" y="10.5" width="21" height="4.5" rx="2.2" fill="none" stroke="#67e8f9" stroke-width="1.5" />
+    <polygon points="35,24.5 24,40 31,40 28.5,53.5 40,37 33,37" fill="#22d3ee" stroke="#ecfeff" stroke-width="0.8" stroke-linejoin="round" />
+  </g>
+
+  
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#39;DejaVu Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace" font-size="16" font-weight="bold">
+    <text x="36" y="72" xml:space="preserve"><tspan fill="#67e8f9"> _=_ </tspan><tspan fill="#22d3ee">  _  _  _ | _</tspan></text>
+    <text x="36" y="92" xml:space="preserve"><tspan fill="#67e8f9">(</tspan><tspan fill="#ecfeff"> / </tspan><tspan fill="#67e8f9">)</tspan><tspan fill="#67e8f9"> |_)(/_|  | /_</tspan></text>
+    <text x="36" y="112" xml:space="preserve"><tspan fill="#22d3ee"> `-' </tspan><tspan fill="#0891b2"> |</tspan></text>
+  </g>
+
+  
+  <text x="36" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#39;DejaVu Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace" font-size="15">
+    <tspan fill="#22d3ee">[ </tspan><tspan fill="#ffffff" font-weight="bold">perlz_v1.0.0</tspan><tspan fill="#22d3ee"> | </tspan><tspan fill="#ffffff">multi-thread</tspan><tspan fill="#22d3ee"> | </tspan><tspan fill="#ffffff">GPLv3</tspan><tspan fill="#22d3ee"> ]</tspan>
+  </text>
+
+  
+  <line x1="36" y1="156" x2="864" y2="156" stroke="url(#pzu-rule)" stroke-width="1.5" />
+
+  
+  <text x="36" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#39;DejaVu Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace" font-size="16">
+    <tspan fill="#ecfeff" font-weight="bold">Usage:</tspan><tspan fill="#67e8f9"> perlz</tspan><tspan fill="#94c5d6"> [options] [script.pl] [files...]</tspan>
+  </text>
+
+  
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &#39;DejaVu Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace" font-size="15.5">
+    <text x="52" y="224"><tspan fill="#67e8f9" font-weight="bold">-e &lt;code&gt;</tspan></text>
+    <text x="206" y="224" fill="#e0f2fe">run one-liner code</text>
+
+    <text x="52" y="250" fill="#67e8f9" font-weight="bold">-n</text>
+    <text x="206" y="250" fill="#e0f2fe">loop over input lines (lexical <tspan fill="#67e8f9">$_</tspan>)</text>
+
+    <text x="52" y="276" fill="#67e8f9" font-weight="bold">-p</text>
+    <text x="206" y="276" fill="#e0f2fe">loop and auto-print <tspan fill="#67e8f9">$_</tspan></text>
+
+    <text x="52" y="302"><tspan fill="#67e8f9" font-weight="bold">-I &lt;dir&gt;</tspan></text>
+    <text x="206" y="302" fill="#e0f2fe">add module search path</text>
+
+    <text x="52" y="328" fill="#67e8f9" font-weight="bold">--no-env</text>
+    <text x="206" y="328" fill="#e0f2fe">ignore <tspan fill="#67e8f9">PERLZ_PATH</tspan></text>
+
+    <text x="52" y="354" fill="#67e8f9" font-weight="bold">--no-net</text>
+    <text x="206" y="354" fill="#e0f2fe">disable network access</text>
+
+    <text x="52" y="380" fill="#67e8f9" font-weight="bold">-v, --version</text>
+    <text x="206" y="380" fill="#e0f2fe">print version</text>
+
+    <text x="52" y="406" fill="#67e8f9" font-weight="bold">-h, --help</text>
+    <text x="206" y="406" fill="#e0f2fe">print this help</text>
+  </g>
+</svg>
