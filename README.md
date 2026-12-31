@@ -1,4 +1,4 @@
-# <img src="./docs/perlz-tiny-logo.svg" width="32" height="32" align="absmiddle" alt="Omnivault" /> perlz — Multi-Threaded Micro-Perl
+<img src="./docs/perlz-wide-logo.svg?v=9" width="100%" alt="Omnivault" />
 
 [![Version: v1.0](https://img.shields.io/badge/Version-v1.0-06b6d4?style=flat-square&labelColor=072636)](#verification)
 [![Libc: musl static](https://img.shields.io/badge/Libc-musl%20static-06b6d4?style=flat-square&labelColor=072636)](https://musl.libc.org/)
@@ -6,7 +6,7 @@
 [![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-06b6d4?style=flat-square&labelColor=072636)](#core-capabilities)
 [![License: GPLv3 Platinum Shield](https://img.shields.io/badge/License-GPLv3%20Platinum%20Shield-06b6d4?style=flat-square&labelColor=072636)](https://www.gnu.org/licenses/gpl-3.0)
 
-<img src="./docs/perlz-wide-logo.svg?v=9" width="100%" alt="Omnivault" />
+# <img src="./docs/perlz-tiny-logo.svg" width="32" height="32" align="absmiddle" alt="Omnivault" /> perlz — Multi-Threaded Micro-Perl
 
 > [!TIP]
 > `BUILD STATE:` `SLOW STABLE`  
